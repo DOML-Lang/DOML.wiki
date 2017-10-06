@@ -1,15 +1,20 @@
 # Versioning System
-The versioning system used by the DOML specification repository is just a variant on the classic `$Major$.$Feature$.$Minor$` i.e. `v1.5.2`.  
+The versioning system used by the DOML specification repository is just a variant on the classic `Major.Minor.Bugfixes` i.e. `v1.5.2`.  
 
-The system is as follows `$Major$.$Minor$$Letter$` such as `v1.5b`, the use of a letter encourages that only hotfixes should increment the letter, and that all else really should increment the `$Minor$` or `$Major$` numbers.
+The system is as follows `Conflictive.Additive.BugFixes` such as `v1.5b` (the bug fix number is rather a letter that begins at `a` and goes to `z` - it really should never get further than `z` though if it does it loops back around and becomes `aa` to `az` to `zz` and so on).
+
+The use of a letter encourages that only hotfixes should increment the letter, and that all else really should increment the `Conflictive` or `Additive` numbers.
+
+- `Conflictive` changes are any changes that will cause any currently valid DOML code to be changed (such as the addition of arrays may affect currently valid DOML code).
+- `Additive` changes don't invalidate DOML code and the change is simply a download of the new version with little requirement for changes (changes that may occur on individual implementations such as `DOML.net` are separate to the standard spec).
 
 So to break it down once more;
-- Changes that are major breaking or involve a lot of stability such as `v1.0a` -> Change in `$Major$`
-    - Normally will occur before `$Minor$` reaches `vX.9`
-- Changes that are additive/small features/small breaking changes -> Change in `$Minor$`
-    - Such as the array support that is soon to arrive or perhaps the ability to have `_` in numbers would be a `$Minor$` change such as from `v1.2a` to `v1.3a`.
-    - Resets to `0` on every `$Major$` change
-- Changes that are bug fixes or stuff like typo fixes -> Change in `$Letter$`.
+- Changes that are major breaking or involve a lot of stability such as from `v0.4d` to `v1.0a` -> Change in `Conflictive`
+    - Normally will occur before `Conflictive` reaches `vX.9`
+- Changes that are additive -> Change in `Additive`
+    - Such as the ability to have `_` in numbers would be an `Additive` change such as from `v1.2a` to `v1.3a`.
+    - Resets to `0` on every `Conflictive` change
+- Changes that are bug fixes or stuff like typo fixes such as from `v3.5a` to `v3.5b` -> Change in `Bugfixes`.
     - Such as fixing up the ABNF would change perhaps the version from `v0.5a` to `v0.5b`.
-    - Resets to `a` on every `$Minor$` change (this includes of course every `$Major$` change)
-    - After `a-z` is reached it will go capitals then at that point a minor update is encouraged due to the mass amount of small changes.
+    - Resets to `a` on every `Additive` change (this includes of course every `Conflicitve` change)
+    - After `a-z` is reached it will then go `aa-az-zz` (and so on) though after z is reached it is encouraged that an additive change is introduced since the mass amount of small changes to the ABNF and so on can have subtle affects.
