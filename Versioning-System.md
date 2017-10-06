@@ -17,4 +17,7 @@ So to break it down once more;
 - Changes that are bug fixes or stuff like typo fixes such as from `v3.5a` to `v3.5b` -> Change in `Bugfixes`.
     - Such as fixing up the ABNF would change perhaps the version from `v0.5a` to `v0.5b`.
     - Resets to `a` on every `Additive` change (this includes of course every `Conflicitve` change)
-    - After `a-z` is reached it will then go `aa-az-zz` (and so on) though after z is reached it is encouraged that an additive change is introduced since the mass amount of small changes to the ABNF and so on can have subtle affects.
+    - After `a-z` is reached it will then go `aa-az-zz` (and so on) though after z is reached it is encouraged that an additive change is introduced since the mass amount of small changes to the ABNF and so on can have subtle effects.
+
+## Time Frames
+Generally every week the bug fix PRs will be merged to form the new bug fix version, every month or two an additive version may release (again this will slow down dramatically as we approach v1.0) and around every year a new conflictive version will most likely release.  Note: this may not be particularly followed before v1.0, as it is marked as stable each additive change can be conflictive.
